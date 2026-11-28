@@ -1,5 +1,5 @@
 // Bump this number whenever you update index.html so phones refresh their saved copy.
-const CACHE = "weekly-planner-v19";
+const CACHE = "weekly-planner-v20";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -28,7 +28,7 @@ self.addEventListener("fetch", e => {
         caches.open(CACHE).then(c => c.put(req, copy));
         return res;
       })
-      .catch(() => caches.match(req).then(hit => hit || caches.match("./index.html")))
+      .catch(() => caches.match(req).then(hit => hit || (req.mode === "navigate" ? caches.match("./index.html") : Response.error())))
   );
 });
 
